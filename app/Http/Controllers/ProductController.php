@@ -7,71 +7,61 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        // Tampilkan semua produk
         $products = Product::all();
         return view('products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        // Menyimpan data
-        $request->validate([
-            'nama_barang' => 'required',
-            'harga'       => 'required|numeric',
-            'stok'        => 'required|numeric',
-            'deskripsi'   => 'required',
+        $validated = $request->validate([
+            'nama_barang' => 'required|string|max:255',
+            'harga'       => 'required|numeric|min:0',
+            'stok'        => 'required|numeric|min:0',
+            'deskripsi'   => 'required|string',
         ]);
 
-        Product::create($request->all());
+        Product::create($validated);
 
-        return redirect()->route('products.index')->with('success', 'Barang Berhasil Ditambahkan');
+        return redirect()->route('products.index')->with('success', 'Barang berhasil ditambahkan');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'nama_barang' => 'required|string|max:255',
+            'harga'       => 'required|numeric|min:0',
+            'stok'        => 'required|numeric|min:0',
+            'deskripsi'   => 'required|string',
+        ]);
+
+        $product = Product::findOrFail($id);
+        $product->update($validated);
+
+        return redirect()->route('products.index')->with('success', 'Barang berhasil diupdate');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->delete();
+
+        return redirect()->route('products.index')->with('success', 'Barang berhasil dihapus');
     }
 }
