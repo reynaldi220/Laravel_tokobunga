@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama langsung ke login
@@ -11,5 +12,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Protect hanya bisa diakses setelah login
 Route::middleware('auth')->group(function () {
+    Route::get('/products/download-pdf',[ProductController::class,'downloadPdf'])->name('products.pdf');
     Route::resource('products', ProductController::class);
 });

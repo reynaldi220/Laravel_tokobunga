@@ -8,9 +8,17 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 <body class="p-4">
-    @include('navbar')
+    @include('navbar') 
     <h1 class="text-2xl font-bold mb-5">Tabel Item MyFlorist</h1>
+    <div class="flex gap-2 mb-5 ">
+        <button onclick="toggle_modal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+            + Tambah Item
+        </button>
+        <a href="{{ route ('products.pdf')}}" class="bg-red-500 text-white px-4 py-2 rounded font-medium flex items-center gap-1 hover:bg-red-700 transition">
+            <span class="material-icons text-sm">picture_as_pdf</span>Simpan Sebagai PDF
 
+        </a>
+    </div>
     <!-- Notifikasi Sukses -->
     @if (session('success'))
         <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
@@ -18,7 +26,8 @@
         </div>
     @endif
 
-    <button onclick="toggle_modal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-2xl">+ Tambah Item</button>
+    
+    
     
     <table class="table-auto w-full mt-5">
         <thead>
