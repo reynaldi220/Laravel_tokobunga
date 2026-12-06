@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TransactionController;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Route;
 
@@ -14,4 +15,5 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::get('/products/download-pdf',[ProductController::class,'downloadPdf'])->name('products.pdf');
     Route::resource('products', ProductController::class);
+    Route::get('transactions',[TransactionController::class,'index'])->name('transactions.index');
 });
