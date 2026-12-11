@@ -21,6 +21,15 @@
                     <span class="material-icons text-base">receipt_long</span>
                     Transaksi
                 </a>
+                {{-- Menu Riwayat --}}
+                <a href="{{ route('transactions.history') }}"
+                    class="{{ request()->routeIs('transactions.history')?
+                    'text-blue-500 border-b-2 border-blue-500 pb-1' :
+                    'text-gray-500 hover:text-blue-500'}}
+                    flex items-center gap-1">
+                    <span class="material-icons text-base">history</span>
+                    Riwayat
+                </a>
         </div>
         {{-- Logout--}}
                 <form action="{{ route('logout')}}" method="post" class="m-0">
